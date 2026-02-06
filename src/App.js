@@ -1,25 +1,29 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from 'react'
+import { useFetch } from './useFetch'
 
 function App() {
+  const [url, setUrl] = useState(null)
+
+  const { data } = useFetch({
+    url,
+  })
+
+  console.log('App rendering...')
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div
+      style={{
+        padding: '4rem',
+      }}
+    >
+      <h1>Hello</h1>
+      <div>{JSON.stringify(data)}</div>
+      <div>
+        <button onClick={() => setUrl('/bobby.json')}>Bobby</button>
+        <button onClick={() => setUrl('/diddy.json')}>Diddy</button>
+      </div>
     </div>
-  );
+  )
 }
 
-export default App;
+export default App
